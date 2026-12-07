@@ -1,0 +1,190 @@
+import React, { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { X, Expand } from "lucide-react";
+import Container from "../components/common/Container";
+import Breadcrumbs from "../components/common/Breadcrumbs";
+import SEO from "../components/common/SEO";
+import { siteData } from "../data/siteData";
+
+const Gallery = () => {
+  const header = siteData.pageHeaders.gallery;
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [lightboxItem, setLightboxItem] = useState(null);
+
+  const categories = ["All", "Interiors", "Landscaping", "Modular Kitchens", "Terrace Gardens"];
+
+  const filtered =
+    selectedCategory === "All"
+      ? siteData.gallery
+      : siteData.gallery.filter((item) => item.category === selectedCategory);
+
+  return (
+    <>
+      <SEO
+        title="Gallery"
+        description="Browse curated interior architecture, modular kitchens, terracotta courtyards, and botanical terrace gardens by Bricksha Interiors and Landscapers."
+        canonicalPath="/gallery"
+      />
+
+      {/* PAGE HEADER 4: Luxury Travertine & Brass-Framed Terrace Header (Consistent Across Mobile & Laptop) */}
+      <section className="relative pt-26 sm:pt-34 pb-10 sm:pb-14 bg-[#EFEAE1] border-b border-[#DFD8CC] overflow-hidden">
+        <Container>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-4">
+              <Breadcrumbs items={[{ label: "Gallery" }]} />
+              <div className="inline-flex items-center gap-3">
+                <span className="h-[1px] w-8 bg-[#A65D3B]" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#A65D3B]">
+                  {header.eyebrow}
+                </span>
+              </div>
+              <h1 className="font-serif text-3xl sm:text-5xl lg:text-[56px] font-medium text-[#16261E] leading-[1.05] tracking-[-0.015em]">
+                {header.title}
+              </h1>
+              <p className="text-sm sm:text-base text-[#615D56] max-w-lg leading-relaxed">
+                {header.subtitle}
+              </p>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="relative p-2 sm:p-2.5 bg-[#16261E] border border-[#C5A059]/45 shadow-[0_22px_50px_rgba(22,38,30,0.18)]">
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <img
+                    src={header.image}
+                    alt={header.imageAlt}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute bottom-3 left-3 bg-[#16261E]/88 backdrop-blur-sm border border-[#C5A059]/40 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] text-[#C5A059] font-semibold">
+                    Interiors &amp; Living Landscapes
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Animated Filter Pills */}
+          <div className="mt-8 sm:mt-10 pt-5 border-t border-[#DFD8CC] flex flex-wrap gap-2">
+            {categories.map((cat) => {
+              const active = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`relative px-4 py-2 text-[11px] sm:text-xs uppercase tracking-[0.16em] font-semibold border transition-colors cursor-pointer ${
+                    active
+                      ? "text-[#F7F4EF] border-[#16261E]"
+                      : "bg-[#F7F4EF] text-[#16261E] border-[#DFD8CC] hover:border-[#A65D3B]"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="gallery-filter-pill"
+                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 bg-[#16261E]"
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+
+      {/* Gallery Grid */}
+      <section className="py-16 sm:py-24 bg-[#F7F4EF]">
+        <Container>
+          <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+            {filtered.map((item) => (
+              <motion.div
+                layout
+                key={item.id}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.4 }}
+                onClick={() => setLightboxItem(item)}
+                className="break-inside-avoid group relative overflow-hidden bg-[#EFEAE1] border border-[#DFD8CC] cursor-pointer"
+              >
+                <div className="relative overflow-hidden">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-[#16261E]/0 group-hover:bg-[#16261E]/35 transition-colors duration-300 flex items-center justify-center">
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-11 h-11 rounded-full bg-[#F7F4EF] text-[#16261E] flex items-center justify-center shadow-lg">
+                      <Expand className="w-4 h-4" />
+                    </span>
+                  </div>
+                </div>
+                <div className="p-4 flex items-center justify-between gap-3">
+                  <div>
+                    <h2 className="font-serif text-xl text-[#16261E]">
+                      {item.title}
+                    </h2>
+                    <p className="text-xs text-[#615D56] mt-0.5">{item.location}</p>
+                  </div>
+                  <span className="text-[10px] uppercase tracking-[0.18em] text-[#A65D3B] font-semibold shrink-0">
+                    {item.category}
+                  </span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Lightbox Modal */}
+      <AnimatePresence>
+        {lightboxItem && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setLightboxItem(null)}
+            className="fixed inset-0 z-50 bg-[#16261E]/92 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+          >
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.94, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-4xl w-full bg-[#F7F4EF] p-3 sm:p-4 shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setLightboxItem(null)}
+                aria-label="Close image preview"
+                className="absolute -top-4 -right-4 w-10 h-10 bg-[#A65D3B] text-[#F7F4EF] flex items-center justify-center shadow-lg hover:bg-[#16261E] transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+              <div className="max-h-[75vh] overflow-hidden bg-[#16261E]">
+                <img
+                  src={lightboxItem.image}
+                  alt={lightboxItem.title}
+                  className="w-full h-full max-h-[75vh] object-contain mx-auto"
+                />
+              </div>
+              <div className="pt-3 px-1 flex items-center justify-between">
+                <div>
+                  <h3 className="font-serif text-2xl text-[#16261E]">
+                    {lightboxItem.title}
+                  </h3>
+                  <p className="text-xs text-[#615D56]">{lightboxItem.location}</p>
+                </div>
+                <span className="text-xs uppercase tracking-[0.18em] text-[#A65D3B] font-semibold">
+                  {lightboxItem.category}
+                </span>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
+
+export default Gallery;

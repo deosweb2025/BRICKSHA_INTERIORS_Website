@@ -1,0 +1,450 @@
+import hero1 from "../assets/generated/hero-1.jpg";
+import hero2 from "../assets/generated/hero-2.jpg";
+import hero3 from "../assets/generated/hero-3.jpg";
+import headerAbout from "../assets/generated/header-about.jpg";
+import aboutLuxury from "../assets/generated/about-luxury.jpg";
+import headerServices from "../assets/generated/header-services.jpg";
+import headerGallery from "../assets/generated/header-gallery.jpg";
+import headerContact from "../assets/generated/header-contact.jpg";
+import serviceInterior from "../assets/generated/service-interior.jpg";
+import serviceLandscape from "../assets/generated/service-landscape.jpg";
+import serviceModular from "../assets/generated/service-modular.jpg";
+import serviceTerrace from "../assets/generated/service-terrace.jpg";
+
+export const siteData = {
+  company: {
+    name: "Bricksha Interiors and Landscapers",
+    shortName: "Bricksha",
+    tagline: "Soulful Space Design Solutions",
+    description:
+      "A Kolkata-based interior architecture and landscape design practice crafting calm, purposeful, and enduring living and outdoor environments.",
+  },
+
+  navigation: [
+    { label: "Home", path: "/" },
+    { label: "About", path: "/about" },
+    { label: "Services", path: "/services" },
+    { label: "Gallery", path: "/gallery" },
+    { label: "Contact", path: "/contact" },
+  ],
+
+  contact: {
+    phone: "9903585471",
+    phoneDisplay: "+91 99035 85471",
+    telHref: "tel:+919903585471",
+    whatsappNumber: "919903585471",
+    whatsappHref:
+      "https://wa.me/919903585471?text=Hello%20Bricksha%20Interiors%20and%20Landscapers%2C%20I%20would%20like%20to%20discuss%20a%20space%20design%20consultation.",
+    email: "brickshainteriors@gmail.com",
+    emailHref: "mailto:brickshainteriors@gmail.com",
+  },
+
+  location: {
+    addressLine1: "A/1 Bharati Apartment, Nishikanan",
+    addressLine2: "Teghoria, Kolkata (Landmark - Lokenath Mandir)",
+    district: "North 24 Parganas",
+    state: "West Bengal",
+    pincode: "700157",
+    fullAddress:
+      "A/1 Bharati Apartment, Nishikanan, Teghoria, Kolkata (Landmark - Lokenath Mandir), North 24 Parganas, West Bengal, 700157",
+    hours: "12 Noon – 8 PM",
+    closedDay: "Monday Closed",
+    mapUrl: "https://maps.google.com/maps?q=22.6224386%2C88.4372677&z=17&hl=en",
+    mapEmbedUrl:
+      "https://maps.google.com/maps?q=22.6224386,88.4372677&z=16&output=embed",
+  },
+
+  home: {
+    heroSlides: [
+      {
+        id: "slide-interiors",
+        image: hero1,
+        alt: "Double-height modern residential living room with glass staircase and natural light",
+        eyebrow: "Soulful Space Design Solutions",
+        heading: "Spaces Shaped With Grace",
+        description:
+          "Bespoke interiors and living landscapes crafted in Kolkata.",
+      },
+      {
+        id: "slide-landscapes",
+        image: hero2,
+        alt: "Indian luxury villa tropical courtyard garden with sandstone pathway and warm dusk lighting",
+        eyebrow: "Landscape Architecture",
+        heading: "Living Gardens, Timeless Calm",
+        description:
+          "Serene courtyards, natural stone pathways, and tropical greenery.",
+      },
+      {
+        id: "slide-kitchens",
+        image: hero3,
+        alt: "Contemporary kitchen featuring marble waterfall island and warm timber flooring",
+        eyebrow: "Bespoke Interiors",
+        heading: "Crafted Surfaces, Lasting Poise",
+        description:
+          "Natural stone, warm timber, and effortless everyday harmony.",
+      },
+    ],
+
+    aboutPreview: {
+      eyebrow: "Our Practice",
+      heading: "Where Interior Craft Meets Living Landscape",
+      summary:
+        "Rooted in Teghoria, Kolkata, Bricksha Interiors and Landscapers approaches every home, courtyard, and commercial environment as a unified whole — balancing architectural proportion, natural textures, and biophilic calm.",
+      principles: [
+        {
+          title: "Unified Inside & Out",
+          text: "Seamless dialogue between interior rooms, balconies, courtyards, and open gardens.",
+        },
+        {
+          title: "Material Honesty",
+          text: "Thoughtful pairings of natural stone, warm timber, breathable fabrics, and living greenery.",
+        },
+        {
+          title: "End-to-End Execution",
+          text: "From spatial planning and 3D visualization to site supervision and final styling.",
+        },
+      ],
+      image: aboutLuxury,
+      imageAlt:
+        "Luxury Indian living space with teak louvers, cane seating, terracotta planter, and sunlit tropical courtyard",
+    },
+
+    galleryPreview: [
+      {
+        id: "gp-1",
+        title: "Double-Height Living Sanctuary",
+        category: "Interiors",
+        image: hero1,
+      },
+      {
+        id: "gp-2",
+        title: "Terracotta Courtyard & Fountain",
+        category: "Landscaping",
+        image: serviceLandscape,
+      },
+      {
+        id: "gp-3",
+        title: "Stone & Timber Culinary Studio",
+        category: "Modular Kitchens",
+        image: hero3,
+      },
+      {
+        id: "gp-4",
+        title: "Sunlit Botanical Terrace",
+        category: "Terrace Gardens",
+        image: serviceTerrace,
+      },
+    ],
+
+    contactPreview: {
+      eyebrow: "Visit Our Studio",
+      heading: "Begin Your Space Transformation in Kolkata",
+      description:
+        "Visit our studio at Nishikanan, Teghoria near Lokenath Mandir, or reach out by phone or WhatsApp to schedule a personal design consultation.",
+      image: headerServices,
+    },
+  },
+
+  pageHeaders: {
+    about: {
+      eyebrow: "About Bricksha",
+      title: "Designing Soulful Spaces That Breathe",
+      subtitle:
+        "Founded on the belief that well-crafted interiors and living landscapes elevate daily life, Bricksha brings architectural clarity and warmth to every project in Kolkata.",
+      image: serviceLandscape,
+      imageAlt: "Terracotta courtyard sanctuary with stone fountain and tropical palms",
+    },
+    services: {
+      eyebrow: "Our Disciplines",
+      title: "Comprehensive Interior & Landscape Solutions",
+      subtitle:
+        "Tailored spatial design, turnkey execution, and botanical landscaping crafted around your lifestyle, architecture, and budget.",
+      image: headerServices,
+      imageAlt: "Luxury dark-toned master bedroom suite with architectural lighting",
+    },
+    gallery: {
+      eyebrow: "Visual Archive",
+      title: "Curated Interiors & Living Landscapes",
+      subtitle:
+        "Explore a visual study of textures, daylight, architectural joinery, and tranquil outdoor sanctuaries.",
+      image: headerGallery,
+      imageAlt: "Sculptural modern architectural facade",
+    },
+    contact: {
+      eyebrow: "Get In Touch",
+      title: "Let’s Shape Your Space Together",
+      subtitle:
+        "Connect with our Teghoria, Kolkata studio for residential interiors, modular kitchens, or bespoke landscape architecture.",
+      image: headerContact,
+      imageAlt: "Sculpted architectural garden entrance",
+    },
+  },
+
+  about: {
+    storyTitle: "A Holistic Studio for Interiors & Outdoor Living",
+    storyParagraphs: [
+      "At Bricksha Interiors and Landscapers, we believe a truly soulful space does not end at its walls. Whether designing an urban apartment in Kolkata, an independent residence, or a serene courtyard garden, we treat light, airflow, texture, and greenery as essential building blocks.",
+      "Operating from our studio at A/1 Bharati Apartment, Nishikanan, Teghoria (near Lokenath Mandir), our team works closely with homeowners, architects, and businesses to translate individual needs into calm, timeless environments.",
+    ],
+    pillars: [
+      {
+        number: "01",
+        title: "Spatial Storytelling",
+        description:
+          "Every layout begins with how you live, gather, work, and unwind — optimizing circulation, natural light, and storage without visual clutter.",
+      },
+      {
+        number: "02",
+        title: "Biophilic Integration",
+        description:
+          "As both interior designers and landscapers, we weave indoor plants, balcony greens, and courtyard gardens directly into the architectural plan.",
+      },
+      {
+        number: "03",
+        title: "Crafted Execution",
+        description:
+          "Dedicated supervision of civil work, carpentry, electricals, lighting, stonework, and softscaping ensures what is envisioned is faithfully built.",
+      },
+    ],
+    images: {
+      primary: serviceInterior,
+      secondary: aboutLuxury,
+    },
+  },
+
+  services: [
+    {
+      slug: "residential-commercial-interiors",
+      number: "01",
+      title: "Residential & Commercial Interiors",
+      shortTitle: "Interior Architecture",
+      category: "Interiors",
+      tagline: "Bespoke living rooms, suites, and studios tailored to your rhythm.",
+      summary:
+        "Complete interior architecture and styling for apartments, villas, offices, and boutique retail spaces across Kolkata.",
+      description:
+        "We craft interiors that feel effortless yet deeply intentional. From space planning and false ceiling lighting design to custom furniture, wall paneling, and curated finishes, our residential and commercial interiors balance aesthetic poise with everyday durability.",
+      image: serviceInterior,
+      deliverables: [
+        "Concept development & spatial layout planning",
+        "3D visualization & material moodboards",
+        "Custom woodwork, wall paneling & false ceilings",
+        "Architectural lighting & soft furnishings curation",
+      ],
+      process: [
+        "Site Visit & Requirement Discovery",
+        "Concept Layout & 3D Design",
+        "Material Selection & Execution",
+        "Styling & Handover",
+      ],
+    },
+    {
+      slug: "architectural-landscaping",
+      number: "02",
+      title: "Architectural Landscaping & Courtyards",
+      shortTitle: "Landscaping",
+      category: "Landscaping",
+      tagline: "Living gardens, stone pathways, and tranquil water features.",
+      summary:
+        "Thoughtfully engineered outdoor gardens, villa lawns, courtyard sanctuaries, and hardscape-softscape compositions.",
+      description:
+        "Our landscaping practice blends natural stone hardscaping, drainage-smart grading, tropical and native planting palettes, and ambient garden lighting to create outdoor spaces suited to West Bengal's climate.",
+      image: hero2,
+      deliverables: [
+        "Hardscape & softscape master planning",
+        "Natural stone pathways, decks & seating alcoves",
+        "Climate-adapted planting & turfing",
+        "Water features & architectural garden lighting",
+      ],
+      process: [
+        "Site Soil & Sunlight Assessment",
+        "Landscape Master Plan",
+        "Hardscape & Irrigation Setup",
+        "Planting & Lighting Commissioning",
+      ],
+    },
+    {
+      slug: "modular-kitchens-wardrobes",
+      number: "03",
+      title: "Modular Kitchens & Bespoke Millwork",
+      shortTitle: "Modular Kitchens",
+      category: "Interiors",
+      tagline: "Ergonomic kitchens, sleek wardrobes, and precision joinery.",
+      summary:
+        "Precision-crafted modular kitchens, walk-in closets, and custom storage cabinetry built with moisture-resistant materials.",
+      description:
+        "Designed around Indian culinary workflows and modern aesthetics, our modular kitchens pair durable carcasses, soft-close hardware, stone countertops, and thoughtful task lighting with seamless visual lines.",
+      image: hero3,
+      deliverables: [
+        "L-shaped, U-shaped, island & parallel kitchen layouts",
+        "Moisture-resistant cabinetry & premium hardware",
+        "Floor-to-ceiling wardrobes & dressing units",
+        "Quartz, granite & marble countertop integration",
+      ],
+      process: [
+        "Ergonomic Measurement & Workflow Study",
+        "Finish & Hardware Selection",
+        "Precision Fabrication",
+        "Clean On-Site Installation",
+      ],
+    },
+    {
+      slug: "terrace-balcony-gardens",
+      number: "04",
+      title: "Terrace & Balcony Garden Makeovers",
+      shortTitle: "Terrace Gardens",
+      category: "Landscaping",
+      tagline: "Turn urban rooftops and balconies into private green retreats.",
+      summary:
+        "Waterproofed rooftop lounges, vertical green walls, planter boxes, and cozy outdoor seating for urban homes.",
+      description:
+        "Even compact city balconies and open terraces hold immense potential. We transform underutilized outdoor corners into lush botanical escapes with lightweight planters, weather-resistant decking, pergolas, and low-maintenance greenery.",
+      image: serviceTerrace,
+      deliverables: [
+        "Waterproofing-safe planter & deck systems",
+        "Vertical gardens & privacy green screens",
+        "Pergolas, outdoor seating & warm sconces",
+        "Automated drip irrigation options",
+      ],
+      process: [
+        "Terrace Load & Drainage Check",
+        "Planting & Seating Layout",
+        "Decking & Planter Installation",
+        "Botanical Styling",
+      ],
+    },
+    {
+      slug: "bath-spa-sanctuaries",
+      number: "05",
+      title: "Luxury Bath & Wellness Spaces",
+      shortTitle: "Bath & Wellness",
+      category: "Interiors",
+      tagline: "Spa-inspired bathrooms with glass enclosures and warm lighting.",
+      summary:
+        "Architectural bathroom renovations featuring fluted vanity joinery, concealed lighting, and refined stone surfaces.",
+      description:
+        "We elevate everyday routines by designing calm, clutter-free bathrooms with anti-skid stone finishes, architectural glass partitions, backlit niches, and durable fixtures.",
+      image: serviceModular,
+      deliverables: [
+        "Wet & dry zone spatial planning",
+        "Frameless glass & metal-framed enclosures",
+        "Custom vanity & concealed storage",
+        "Warm recessed & niche lighting",
+      ],
+      process: [
+        "Plumbing & Waterproofing Audit",
+        "Tile & Fixture Curation",
+        "Civil & Glass Execution",
+        "Final Detailing",
+      ],
+    },
+    {
+      slug: "courtyard-biophilic-styling",
+      number: "06",
+      title: "Courtyard & Biophilic Styling",
+      shortTitle: "Biophilic Design",
+      category: "Landscaping",
+      tagline: "Harmonizing indoor-outdoor thresholds with plants and craft.",
+      summary:
+        "Courtyard revitalization, indoor botanical curation, and soulful earthy decor for homes and boutiques.",
+      description:
+        "Drawing on natural terracotta, carved stone, and lush foliage, our biophilic styling bridges architecture and nature—bringing acoustic softness, cleaner air, and visual serenity.",
+      image: serviceLandscape,
+      deliverables: [
+        "Courtyard planting & water element styling",
+        "Indoor plant curation for light levels",
+        "Terracotta, stone & handcrafted planter pairing",
+        "Seasonal refresh & care guidance",
+      ],
+      process: [
+        "Light & Microclimate Mapping",
+        "Botanical & Vessel Selection",
+        "On-Site Placement & Styling",
+        "Care Guide Handover",
+      ],
+    },
+  ],
+
+  gallery: [
+    {
+      id: "gal-1",
+      title: "Double-Height Living Sanctuary",
+      category: "Interiors",
+      location: "Residential Concept",
+      image: hero1,
+      aspect: "landscape",
+    },
+    {
+      id: "gal-2",
+      title: "Estate Lawn & Stone Terrace",
+      category: "Landscaping",
+      location: "Outdoor Architecture",
+      image: hero2,
+      aspect: "landscape",
+    },
+    {
+      id: "gal-3",
+      title: "Marble Island Culinary Studio",
+      category: "Modular Kitchens",
+      location: "Kitchen Design",
+      image: hero3,
+      aspect: "landscape",
+    },
+    {
+      id: "gal-4",
+      title: "Terracotta Courtyard & Fountain",
+      category: "Landscaping",
+      location: "Courtyard Design",
+      image: serviceLandscape,
+      aspect: "portrait",
+    },
+    {
+      id: "gal-5",
+      title: "Monochrome Master Suite",
+      category: "Interiors",
+      location: "Bedroom Architecture",
+      image: headerServices,
+      aspect: "landscape",
+    },
+    {
+      id: "gal-6",
+      title: "Slatted Feature Wall Lounge",
+      category: "Interiors",
+      location: "Living Space",
+      image: serviceInterior,
+      aspect: "portrait",
+    },
+    {
+      id: "gal-7",
+      title: "Terracotta-Lit Glass Bath",
+      category: "Interiors",
+      location: "Wellness & Bath",
+      image: serviceModular,
+      aspect: "portrait",
+    },
+    {
+      id: "gal-8",
+      title: "Sunlit Botanical Terrace",
+      category: "Terrace Gardens",
+      location: "Urban Greenery",
+      image: serviceTerrace,
+      aspect: "portrait",
+    },
+    {
+      id: "gal-9",
+      title: "Teak Louver & Courtyard Threshold",
+      category: "Interiors",
+      location: "Living & Courtyard",
+      image: aboutLuxury,
+      aspect: "portrait",
+    },
+    {
+      id: "gal-10",
+      title: "Golden Hour Terrace & Lounge",
+      category: "Terrace Gardens",
+      location: "Rooftop Pergola",
+      image: headerGallery,
+      aspect: "landscape",
+    },
+  ],
+};
