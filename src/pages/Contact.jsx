@@ -69,7 +69,7 @@ const Contact = () => {
                   {header.eyebrow}
                 </span>
               </div>
-              <h1 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-medium leading-[1.05]">
+              <h1 className="font-serif text-3xl sm:text-5xl lg:text-[52px] font-semibold leading-[1.08] tracking-[-0.02em]">
                 {header.title}
               </h1>
               <p className="text-sm sm:text-base text-[#DFD8CC]/85 leading-relaxed max-w-lg">

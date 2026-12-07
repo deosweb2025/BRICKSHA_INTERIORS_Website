@@ -38,7 +38,7 @@ const Gallery = () => {
                   {header.eyebrow}
                 </span>
               </div>
-              <h1 className="font-serif text-3xl sm:text-5xl lg:text-[56px] font-medium text-[#16261E] leading-[1.05] tracking-[-0.015em]">
+              <h1 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-semibold text-[#16261E] leading-[1.08] tracking-[-0.02em]">
                 {header.title}
               </h1>
               <p className="text-sm sm:text-base text-[#615D56] max-w-lg leading-relaxed">

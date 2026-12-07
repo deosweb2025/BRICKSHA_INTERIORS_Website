@@ -32,7 +32,7 @@ const SectionHeading = ({
       )}
 
       <h2
-        className={`font-serif text-3xl sm:text-4xl lg:text-[46px] font-medium leading-[1.1] tracking-[-0.01em] ${
+        className={`font-serif text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.1] tracking-[-0.02em] ${
           isDark ? "text-[#F7F4EF]" : "text-[#16261E]"
         }`}
       >

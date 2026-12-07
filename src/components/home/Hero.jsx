@@ -83,7 +83,7 @@ const Hero = () => {
                 </span>
               </div>
 
-              <h1 className="hero-stagger font-serif text-4xl sm:text-5xl lg:text-[64px] font-medium text-[#FFFFFF] leading-[1.04] tracking-[-0.015em] drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]">
+              <h1 className="hero-stagger font-serif text-4xl sm:text-5xl lg:text-[60px] font-semibold text-[#FFFFFF] leading-[1.08] tracking-[-0.02em] drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]">
                 {currentSlide.heading}
               </h1>
 

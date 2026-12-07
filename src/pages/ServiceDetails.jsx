@@ -45,7 +45,7 @@ const ServiceDetails = () => {
                 </span>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-medium leading-[1.06]">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[54px] font-semibold leading-[1.08] tracking-[-0.02em]">
                 {service.title}
               </h1>
 

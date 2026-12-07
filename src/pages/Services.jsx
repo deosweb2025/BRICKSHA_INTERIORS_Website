@@ -67,7 +67,7 @@ const Services = () => {
             </span>
             <span className="h-[1px] w-7 bg-[#C5A059]" />
           </div>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-[62px] font-medium leading-[1.06] max-w-3xl">
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-[58px] font-semibold leading-[1.08] tracking-[-0.02em] max-w-3xl">
             {header.title}
           </h1>
           <p className="mt-4 text-sm sm:text-base text-[#DFD8CC]/90 max-w-2xl leading-relaxed">
