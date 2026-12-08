@@ -10,6 +10,7 @@ import serviceInterior from "../assets/generated/service-interior.jpg";
 import serviceLandscape from "../assets/generated/service-landscape.jpg";
 import serviceModular from "../assets/generated/service-modular.jpg";
 import serviceTerrace from "../assets/generated/service-terrace.jpg";
+import founderPortrait from "../assets/images/founder image.jpeg";
 import artisanCraftImage from "../assets/images/pic1 (11).jpeg";
 import sustainableDesignImage from "../assets/images/pic1 (5).jpeg";
 import aboutArtisanImage from "../assets/images/pic1 (6).jpeg";
@@ -232,6 +233,34 @@ export const siteData = {
   },
 
   about: {
+    founder: {
+      eyebrow: "Founder & Principal Designer",
+      name: "Anurupa Acharya",
+      role: "Founder & Principal Designer | Bricksha Interiors and Landscapers",
+      highlightBadge: "20 Years · 1,000+ Projects",
+      image: founderPortrait,
+      imageAlt: "Anurupa Acharya, Founder and Principal Designer of Bricksha Interiors and Landscapers",
+      credentials: [
+        {
+          label: "Qualification",
+          value: "Interior Designer, NIFD Salt Lake (2007)",
+        },
+        {
+          label: "Practice",
+          value: "Practising Since 2006 · 1,000+ Projects",
+        },
+        {
+          label: "Academic Roles",
+          value: "Former Faculty: Bhowanipur Design Academy & NIFD · Guest Faculty: NIFT Kolkata",
+        },
+      ],
+      paragraphs: [
+        "A qualified Interior Designer from NIFD, Salt Lake (2007), Anurupa Acharya has been practising since 2006, with over 1,000 projects across her 20-year journey. A former faculty member of Bhowanipur Design Academy and NIFD Salt Lake, and Guest Faculty at NIFT Kolkata, she brings together design expertise, academic insight and a deep understanding of art and spatial dynamics.",
+        "A designer and cultural activist, her philosophy centres on creating meaningful design narratives and personalised spaces that reconnect people with nature. Her approach celebrates breathable spaces, uncluttered sophistication, thoughtful detailing and craft-based design — modern luxury that is minimal yet expressive, never merely ornamental.",
+      ],
+      communityHighlight:
+        "Beyond interiors, she curates art exhibitions across Bengal and works closely with artisans and women-led communities, integrating traditional craftsmanship with contemporary design.",
+    },
     storyTitle: "A Holistic Studio for Interiors & Outdoor Living",
     storyParagraphs: [
       "At Bricksha Interiors and Landscapers, we believe a truly soulful space does not end at its walls. Whether designing an urban apartment in Kolkata, an independent residence, or a serene courtyard garden, we treat light, airflow, texture, and greenery as essential building blocks.",

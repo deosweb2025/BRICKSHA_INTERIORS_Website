@@ -1,8 +1,9 @@
 import React from "react";
-import { Compass, Sprout, Ruler } from "lucide-react";
+import { Compass, Sprout, Ruler, Award, GraduationCap, Sparkles } from "lucide-react";
 import Container from "../components/common/Container";
 import Breadcrumbs from "../components/common/Breadcrumbs";
 import SectionHeading from "../components/common/SectionHeading";
+import AnimatedText from "../components/common/AnimatedText";
 import ImageReveal from "../components/common/ImageReveal";
 import Button from "../components/common/Button";
 import SEO from "../components/common/SEO";
@@ -192,6 +193,92 @@ const About = () => {
                     Visit Teghoria Studio
                   </Button>
                 </div>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Founder & Principal Designer Section */}
+      <section className="py-20 sm:py-28 bg-[#EFEAE1] border-t border-[#DFD8CC] overflow-hidden">
+        <Container>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Left Framed Portrait */}
+            <div className="lg:col-span-5 relative pb-5 sm:pb-0">
+              <div className="absolute -top-3 -left-3 sm:-top-4 sm:-left-4 w-full h-full border border-[#C5A059]/55 pointer-events-none" />
+              <ImageReveal
+                src={about.founder.image}
+                alt={about.founder.imageAlt}
+                aspect="aspect-[3/4]"
+                imgClassName="object-top"
+                className="border border-[#DFD8CC] shadow-[0_24px_60px_rgba(22,38,30,0.16)]"
+              />
+              <div className="absolute -bottom-2 right-2 sm:-bottom-5 sm:-right-5 bg-[#16261E] text-[#F7F4EF] px-4 py-3 sm:px-6 sm:py-4 border border-[#C5A059]/40 shadow-[0_18px_40px_rgba(22,38,30,0.28)]">
+                <span className="block text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-[#C5A059] font-semibold">
+                  20-Year Journey
+                </span>
+                <p className="font-serif text-base sm:text-lg mt-0.5">
+                  {about.founder.highlightBadge}
+                </p>
+              </div>
+            </div>
+
+            {/* Right Editorial Bio & Credentials */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="space-y-3">
+                <div className="inline-flex items-center gap-3">
+                  <span className="h-[1px] w-7 bg-[#A65D3B]" />
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#A65D3B]">
+                    {about.founder.eyebrow}
+                  </span>
+                </div>
+
+                <AnimatedText
+                  as="h2"
+                  text={about.founder.name}
+                  triggerOnView={true}
+                  className="font-serif text-3xl sm:text-4xl lg:text-[48px] font-semibold text-[#16261E] leading-[1.08] tracking-[-0.02em]"
+                />
+
+                <p className="text-xs sm:text-sm uppercase tracking-[0.14em] text-[#615D56] font-medium">
+                  {about.founder.role}
+                </p>
+              </div>
+
+              {/* 3 Credential Tiles */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                {about.founder.credentials.map((cred, idx) => {
+                  const CredIcon = idx === 0 ? GraduationCap : idx === 1 ? Award : Sparkles;
+                  return (
+                    <div
+                      key={cred.label}
+                      className="bg-[#F7F4EF] border border-[#DFD8CC] p-4 space-y-1.5"
+                    >
+                      <div className="flex items-center gap-2 text-[#A65D3B]">
+                        <CredIcon className="w-4 h-4 shrink-0" />
+                        <span className="text-[10px] uppercase tracking-[0.2em] font-semibold">
+                          {cred.label}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#16261E] font-medium leading-snug">
+                        {cred.value}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="space-y-4 text-sm sm:text-base text-[#615D56] leading-relaxed">
+                {about.founder.paragraphs.map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
+              </div>
+
+              {/* Art & Artisan Craft Highlight */}
+              <div className="bg-[#F7F4EF] border-l-2 border-[#A65D3B] border-y border-r border-y-[#DFD8CC] border-r-[#DFD8CC] p-5">
+                <p className="text-xs sm:text-sm text-[#16261E] leading-relaxed font-medium">
+                  {about.founder.communityHighlight}
+                </p>
               </div>
             </div>
           </div>

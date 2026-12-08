@@ -101,9 +101,6 @@ const Contact = () => {
                     alt={header.imageAlt}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute bottom-3 left-3 bg-[#16261E]/88 backdrop-blur-sm border border-[#C5A059]/40 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] text-[#C5A059] font-semibold">
-                    Teghoria Studio, Kolkata
-                  </div>
                 </div>
               </div>
             </div>
