@@ -1,4 +1,5 @@
 import React from "react";
+import AnimatedText from "./AnimatedText";
 
 const SectionHeading = ({
   eyebrow,
@@ -31,13 +32,14 @@ const SectionHeading = ({
         </div>
       )}
 
-      <h2
+      <AnimatedText
+        as="h2"
+        text={title}
+        triggerOnView={true}
         className={`font-serif text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.1] tracking-[-0.02em] ${
           isDark ? "text-[#F7F4EF]" : "text-[#16261E]"
-        }`}
-      >
-        {title}
-      </h2>
+        } ${align === "center" ? "justify-center" : ""}`}
+      />
 
       {description && (
         <p

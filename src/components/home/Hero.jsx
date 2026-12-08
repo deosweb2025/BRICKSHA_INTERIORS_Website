@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Container from "../common/Container";
 import Button from "../common/Button";
+import AnimatedText from "../common/AnimatedText";
 import { siteData } from "../../data/siteData";
 import { useGsap } from "../../hooks/useGsap";
 import { gsap } from "../../animations/gsapConfig";
@@ -83,9 +84,14 @@ const Hero = () => {
                 </span>
               </div>
 
-              <h1 className="hero-stagger font-serif text-4xl sm:text-5xl lg:text-[60px] font-semibold text-[#FFFFFF] leading-[1.08] tracking-[-0.02em] drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]">
-                {currentSlide.heading}
-              </h1>
+              <AnimatedText
+                key={currentSlide.id}
+                as="h1"
+                text={currentSlide.heading}
+                triggerOnView={false}
+                delay={0.08}
+                className="hero-stagger font-serif text-4xl sm:text-5xl lg:text-[60px] font-semibold text-[#FFFFFF] leading-[1.08] tracking-[-0.02em] drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]"
+              />
 
               <p className="hero-stagger text-sm sm:text-base text-[#F7F4EF] leading-relaxed drop-shadow-[0_1px_10px_rgba(0,0,0,0.55)]">
                 {currentSlide.description}

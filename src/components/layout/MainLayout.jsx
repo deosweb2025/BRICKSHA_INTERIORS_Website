@@ -5,6 +5,7 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import FloatingCallButton from "./FloatingCallButton";
 import CustomCursor from "../common/CustomCursor";
+import AmbientSunlight from "./AmbientSunlight";
 
 const MainLayout = () => {
   const { pathname } = useLocation();
@@ -15,6 +16,7 @@ const MainLayout = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F4EF] text-[#1A1917]">
+      <AmbientSunlight />
       <CustomCursor />
       <Navbar />
 
