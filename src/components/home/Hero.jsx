@@ -77,9 +77,9 @@ const Hero = () => {
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="space-y-3.5"
             >
-              <div className="hero-stagger inline-flex items-center gap-3">
-                <span className="h-[1.5px] w-7 bg-[#E0BA6B]" />
-                <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-[#E0BA6B] drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">
+              <div className="hero-stagger inline-flex items-center gap-2.5 bg-[#16261E]/75 backdrop-blur-sm border border-[#E0BA6B]/40 px-3.5 py-1.5">
+                <span className="h-[1.5px] w-5 bg-[#E0BA6B]" />
+                <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F3D78B]">
                   {currentSlide.eyebrow}
                 </span>
               </div>

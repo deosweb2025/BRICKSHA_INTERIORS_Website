@@ -111,9 +111,9 @@ const AboutPreview = () => {
       <Container className="relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Layered Architectural Image Composition */}
-          <div className="lg:col-span-5 relative">
+          <div className="lg:col-span-5 relative pb-5 sm:pb-0">
             {/* Offset Architectural Frame */}
-            <div className="hidden sm:block absolute -top-4 -left-4 w-full h-full border border-[#C5A059]/50 pointer-events-none" />
+            <div className="absolute -top-3 -left-3 sm:-top-4 sm:-left-4 w-full h-full border border-[#C5A059]/50 pointer-events-none" />
 
             <ImageReveal
               src={aboutPreview.image}
@@ -122,15 +122,15 @@ const AboutPreview = () => {
               className="shadow-[0_24px_60px_rgba(22,38,30,0.14)]"
             />
 
-            {/* Floating Parallax Studio Badge */}
-            <div className="about-float-badge hidden sm:block absolute -bottom-6 -right-6 bg-[#16261E] text-[#F7F4EF] px-6 py-5 max-w-[240px] shadow-[0_20px_45px_rgba(22,38,30,0.28)] border border-[#C5A059]/30">
-              <p className="text-[10px] uppercase tracking-[0.24em] text-[#C5A059] mb-1 font-semibold">
+            {/* Floating Parallax Studio Badge (Visible on Mobile & Desktop) */}
+            <div className="about-float-badge absolute -bottom-2 right-2 sm:-bottom-6 sm:-right-6 bg-[#16261E] text-[#F7F4EF] px-4 py-3.5 sm:px-6 sm:py-5 max-w-[205px] sm:max-w-[240px] shadow-[0_20px_45px_rgba(22,38,30,0.28)] border border-[#C5A059]/30">
+              <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.24em] text-[#C5A059] mb-1 font-semibold">
                 Kolkata Studio
               </p>
-              <p className="font-serif text-lg leading-snug">
+              <p className="font-serif text-base sm:text-lg leading-snug">
                 Nishikanan, Teghoria
               </p>
-              <p className="text-[11px] text-[#DFD8CC]/75 mt-1">
+              <p className="text-[10px] sm:text-[11px] text-[#DFD8CC]/75 mt-1">
                 12 Noon – 8 PM · Mon Closed
               </p>
             </div>
