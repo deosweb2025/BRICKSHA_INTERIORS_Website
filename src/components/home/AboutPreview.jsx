@@ -1,4 +1,6 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import Container from "../common/Container";
 import SectionHeading from "../common/SectionHeading";
 import Button from "../common/Button";
@@ -9,6 +11,7 @@ import { gsap } from "../../animations/gsapConfig";
 
 const AboutPreview = () => {
   const { aboutPreview } = siteData.home;
+  const founder = siteData.about.founder;
 
   const sectionRef = useGsap((el) => {
     const slab = el.querySelector(".about-bg-slab");
@@ -160,6 +163,31 @@ const AboutPreview = () => {
                 </div>
               ))}
             </div>
+
+            <Link
+              to="/about"
+              className="group flex items-center gap-3 sm:gap-4 w-full max-w-lg border border-[#DFD8CC] bg-[#EFEAE1]/70 p-3 sm:p-4 transition-colors hover:border-[#C5A059] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A65D3B]"
+            >
+              <img
+                src={founder.image}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                className="w-12 h-14 sm:w-14 sm:h-16 object-cover border border-[#C5A059]/50 shrink-0"
+              />
+              <div className="min-w-0">
+                <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-[#A65D3B] font-semibold">
+                  Meet the Founder
+                </p>
+                <p className="font-serif text-lg sm:text-xl text-[#16261E] leading-tight mt-0.5">
+                  {founder.name}
+                </p>
+                <p className="text-[10px] sm:text-xs text-[#615D56] mt-1">
+                  {founder.eyebrow}
+                </p>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-[#A65D3B] shrink-0 ml-auto transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
 
             <div className="pt-2">
               <Button to="/about" variant="primary" icon>
