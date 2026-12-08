@@ -10,6 +10,27 @@ import serviceInterior from "../assets/generated/service-interior.jpg";
 import serviceLandscape from "../assets/generated/service-landscape.jpg";
 import serviceModular from "../assets/generated/service-modular.jpg";
 import serviceTerrace from "../assets/generated/service-terrace.jpg";
+import artisanCraftImage from "../assets/images/pic1 (11).jpeg";
+import sustainableDesignImage from "../assets/images/pic1 (5).jpeg";
+import aboutArtisanImage from "../assets/images/pic1 (6).jpeg";
+import aboutSustainableImage from "../assets/images/pic1 (9).jpeg";
+import galleryFive from "../assets/images/pic1 (5).jpeg";
+import gallerySix from "../assets/images/pic1 (6).jpeg";
+import gallerySeven from "../assets/images/pic1 (7).jpeg";
+import galleryEight from "../assets/images/pic1 (8).jpeg";
+import galleryNine from "../assets/images/pic1 (9).jpeg";
+import galleryTen from "../assets/images/pic1 (10).jpeg";
+import galleryEleven from "../assets/images/pic1 (11).jpeg";
+import galleryTwelve from "../assets/images/pic1 (12).jpeg";
+import galleryVideoOne from "../assets/videos/videos1 (1).mp4";
+import galleryVideoTwo from "../assets/videos/videos1 (2).mp4";
+import galleryVideoThree from "../assets/videos/videos1 (3).mp4";
+import galleryVideoFour from "../assets/videos/videos1 (4).mp4";
+import galleryVideoFive from "../assets/videos/videos1 (5).mp4";
+import galleryVideoSix from "../assets/videos/videos1 (6).mp4";
+import galleryVideoSeven from "../assets/videos/videos1 (7).mp4";
+import galleryVideoNine from "../assets/videos/videos1 (9).mp4";
+
 
 export const siteData = {
   company: {
@@ -55,6 +76,24 @@ export const siteData = {
   },
 
   home: {
+    craftPrinciples: [
+      {
+        number: "01",
+        title: "Artisan Integration & Community-Centred Design",
+        text: "At BRICKSHA, traditional Bengal craftsmanship becomes part of contemporary interiors. Kantha, appliqué, handloom textiles, weaving and indigenous crafts create meaningful spaces while supporting artisan communities.",
+        image: artisanCraftImage,
+        imageAlt: "Artisan weaving traditional handcrafted material",
+        note: "Local craftsmanship, global design language.",
+      },
+      {
+        number: "02",
+        title: "Sustainable & Responsible Design",
+        text: "We design with natural, locally sourced and renewable materials such as bamboo, cane, rattan and reclaimed wood. Waste reduction, natural ventilation and adaptive reuse guide every responsible project.",
+        image: sustainableDesignImage,
+        imageAlt: "Responsible interior design using natural materials",
+        note: "A responsibility towards future generations.",
+      },
+    ],
     heroSlides: [
       {
         id: "slide-interiors",
@@ -112,27 +151,39 @@ export const siteData = {
     galleryPreview: [
       {
         id: "gp-1",
-        title: "Double-Height Living Sanctuary",
-        category: "Interiors",
-        image: hero1,
+        title: "Handwoven Cane Craft",
+        category: "Artisan Craft",
+        image: gallerySeven,
       },
       {
         id: "gp-2",
-        title: "Terracotta Courtyard & Fountain",
-        category: "Landscaping",
-        image: serviceLandscape,
+        title: "Natural Material Palette",
+        category: "Sustainable Design",
+        image: galleryNine,
       },
       {
         id: "gp-3",
-        title: "Stone & Timber Culinary Studio",
-        category: "Modular Kitchens",
-        image: hero3,
+        title: "Bengal Folk Art & Kantha",
+        category: "Artisan Craft",
+        image: galleryTen,
       },
       {
         id: "gp-4",
-        title: "Sunlit Botanical Terrace",
-        category: "Terrace Gardens",
-        image: serviceTerrace,
+        title: "Terracotta Courtyard Living",
+        category: "Sustainable Design",
+        image: galleryFive,
+      },
+      {
+        id: "gp-5",
+        title: "Earthen Walls & Crafted Details",
+        category: "Interiors",
+        image: gallerySix,
+      },
+      {
+        id: "gp-6",
+        title: "Handcrafted Sculptural Art",
+        category: "Artisan Craft",
+        image: galleryEleven,
       },
     ],
 
@@ -185,6 +236,34 @@ export const siteData = {
     storyParagraphs: [
       "At Bricksha Interiors and Landscapers, we believe a truly soulful space does not end at its walls. Whether designing an urban apartment in Kolkata, an independent residence, or a serene courtyard garden, we treat light, airflow, texture, and greenery as essential building blocks.",
       "Operating from our studio at A/1 Bharati Apartment, Nishikanan, Teghoria (near Lokenath Mandir), our team works closely with homeowners, architects, and businesses to translate individual needs into calm, timeless environments.",
+    ],
+    philosophies: [
+      {
+        number: "01",
+        title: "Artisan Integration & Community-Centred Design",
+        paragraphs: [
+          "At BRICKSHA, design goes beyond aesthetics. We believe in bringing traditional craftsmanship, indigenous art forms and local artisan communities into contemporary interior and architectural spaces.",
+          "Through the integration of Bengal's rich craft heritage, we incorporate Kantha stitch, appliqué work, handloom textiles, Gambhira masks, traditional weaving, handcrafted elements and indigenous art forms into modern design applications.",
+          "Our practice creates opportunities for artisans, supports community-based livelihoods and gives traditional skills a contemporary identity. Every project becomes an opportunity to connect culture, craftsmanship and modern living.",
+        ],
+        philosophy:
+          "Bringing local craftsmanship into global design language.",
+        image: aboutArtisanImage,
+        imageAlt: "Artisan creating traditional handcrafted textile work",
+      },
+      {
+        number: "02",
+        title: "Sustainable & Responsible Design",
+        paragraphs: [
+          "We believe that good design must be responsible towards people, resources and the environment. Our approach focuses on creating spaces that are aesthetically meaningful, environmentally conscious and sustainable in the long run.",
+          "We encourage the use of natural, locally sourced, recycled and renewable materials, including bamboo, cane, rattan, reclaimed wood, handloom textiles and other eco-friendly alternatives.",
+          "Our design process promotes waste reduction, energy efficiency, natural ventilation, adaptive reuse and a sensitive relationship between built spaces and nature.",
+        ],
+        philosophy:
+          "Sustainability, for us, is not merely a design trend; it is a responsibility towards future generations.",
+        image: aboutSustainableImage,
+        imageAlt: "Sustainable interior with natural materials and daylight",
+      },
     ],
     pillars: [
       {
@@ -367,6 +446,70 @@ export const siteData = {
 
   gallery: [
     {
+      id: "gal-new-5",
+      title: "Terracotta Courtyard & Sunlight",
+      category: "Landscaping",
+      location: "Contemporary Courtyard",
+      image: galleryFive,
+      aspect: "portrait",
+    },
+    {
+      id: "gal-new-6",
+      title: "Warm Timber & Brick Interior",
+      category: "Interiors",
+      location: "Residential Interior",
+      image: gallerySix,
+      aspect: "portrait",
+    },
+    {
+      id: "gal-new-7",
+      title: "Handcrafted Material Study",
+      category: "Interiors",
+      location: "Artisan Craft",
+      image: gallerySeven,
+      aspect: "portrait",
+    },
+    {
+      id: "gal-new-8",
+      title: "Earthen Residential Detail",
+      category: "Interiors",
+      location: "Natural Material Interior",
+      image: galleryEight,
+      aspect: "portrait",
+    },
+    {
+      id: "gal-new-9",
+      title: "Crafted Living Environment",
+      category: "Interiors",
+      location: "Contemporary Living",
+      image: galleryNine,
+      aspect: "portrait",
+    },
+    {
+      id: "gal-new-10",
+      title: "Natural Texture & Light",
+      category: "Interiors",
+      location: "Architectural Interior",
+      image: galleryTen,
+      aspect: "portrait",
+    },
+    {
+      id: "gal-new-11",
+      title: "Sustainable Outdoor Living",
+      category: "Landscaping",
+      location: "Landscape Design",
+      image: galleryEleven,
+      aspect: "portrait",
+    },
+    {
+      id: "gal-new-12",
+      title: "Artisan-Inspired Space",
+      category: "Interiors",
+      location: "Community Craft Interior",
+      image: galleryTwelve,
+      aspect: "portrait",
+    },
+    {
       id: "gal-1",
       title: "Double-Height Living Sanctuary",
       category: "Interiors",
@@ -446,5 +589,17 @@ export const siteData = {
       image: headerGallery,
       aspect: "landscape",
     },
+  ],
+
+  galleryVideos: [
+    { id: "video-1", title: "Studio Film 01", src: galleryVideoOne },
+    { id: "video-2", title: "Studio Film 02", src: galleryVideoTwo },
+    { id: "video-3", title: "Studio Film 03", src: galleryVideoThree },
+    { id: "video-4", title: "Studio Film 04", src: galleryVideoFour },
+    { id: "video-5", title: "Studio Film 05", src: galleryVideoFive },
+    { id: "video-6", title: "Studio Film 06", src: galleryVideoSix },
+    { id: "video-7", title: "Studio Film 07", src: galleryVideoSeven },
+    { id: "video-9", title: "Studio Film 09", src: galleryVideoNine },
+    
   ],
 };

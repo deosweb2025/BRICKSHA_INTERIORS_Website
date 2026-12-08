@@ -103,12 +103,11 @@ const GalleryPreview = () => {
           <span className="gallery-rule absolute bottom-0 left-0 right-0 h-[1px] bg-[#DFD8CC]" />
         </div>
 
-        {/* Symmetrical Editorial Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-6">
-          {renderTile(items[0], "aspect-[16/10] md:aspect-auto md:h-[380px]", "md:col-span-7")}
-          {renderTile(items[1], "aspect-[16/10] md:aspect-auto md:h-[380px]", "md:col-span-5")}
-          {renderTile(items[3], "aspect-[16/10] md:aspect-auto md:h-[380px]", "md:col-span-5")}
-          {renderTile(items[2], "aspect-[16/10] md:aspect-auto md:h-[380px]", "md:col-span-7")}
+        {/* Gallery preview */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+          {items.map((item) =>
+            renderTile(item, "aspect-[16/10] lg:aspect-[4/5]", "")
+          )}
         </div>
       </Container>
     </section>

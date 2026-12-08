@@ -198,6 +198,67 @@ const About = () => {
         </Container>
       </section>
 
+      {/* Artisan & Sustainable Design Philosophy */}
+      <section className="py-20 sm:py-28 bg-[#F7F4EF] border-y border-[#DFD8CC]">
+        <Container>
+          <div className="mb-10 sm:mb-14 max-w-2xl">
+            <SectionHeading
+              eyebrow="Beyond Aesthetics"
+              title="Craft, Community & Responsible Living"
+              description="Two guiding principles that shape every Bricksha interior and landscape."
+            />
+          </div>
+
+          <div className="space-y-12 sm:space-y-16">
+            {about.philosophies.map((item, idx) => (
+              <article
+                key={item.number}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+              >
+                <div
+                  className={`lg:col-span-5 ${
+                    idx % 2 === 1 ? "lg:order-2" : ""
+                  }`}
+                >
+                  <ImageReveal
+                    src={item.image}
+                    alt={item.imageAlt}
+                    aspect="aspect-[4/5]"
+                    className="border border-[#DFD8CC] shadow-[0_18px_45px_rgba(22,38,30,0.12)]"
+                  />
+                </div>
+
+                <div
+                  className={`lg:col-span-7 ${
+                    idx % 2 === 1 ? "lg:order-1" : ""
+                  }`}
+                >
+                  <div className="border-t border-[#C5A059]/60 pt-6 sm:pt-8">
+                    <div className="flex items-center gap-4 mb-5">
+                      <span className="text-[11px] font-semibold tracking-[0.25em] text-[#A65D3B]">
+                        {item.number}
+                      </span>
+                      <span className="h-px w-10 bg-[#C5A059]" />
+                    </div>
+                    <h2 className="font-serif text-2xl sm:text-4xl text-[#16261E] font-semibold leading-tight mb-5">
+                      {item.title}
+                    </h2>
+                    <div className="space-y-4 text-sm sm:text-base text-[#615D56] leading-relaxed">
+                      {item.paragraphs.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
+                    <p className="mt-6 border-l-2 border-[#A65D3B] pl-4 font-serif text-lg sm:text-xl italic text-[#16261E]">
+                      {item.philosophy}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
       {/* Design Pillars */}
       <section ref={pillarsRef} className="py-20 sm:py-28 bg-[#16261E] text-[#F7F4EF] border-t border-[#C5A059]/25">
         <Container>

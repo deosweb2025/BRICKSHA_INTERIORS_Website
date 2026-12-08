@@ -6,6 +6,8 @@ import AboutPreview from "../components/home/AboutPreview";
 import FeaturedServices from "../components/home/FeaturedServices";
 import GalleryPreview from "../components/home/GalleryPreview";
 import HomeCTA from "../components/home/HomeCTA";
+import CraftResponsibility from "../components/home/CraftResponsibility";
+import ProjectFilms from "../components/home/ProjectFilms";
 
 const Home = () => {
   return (
@@ -18,7 +20,9 @@ const Home = () => {
       <Hero />
       <DesignEthosStrip />
       <AboutPreview />
+      <CraftResponsibility />
       <FeaturedServices />
+      <ProjectFilms />
       <GalleryPreview />
       <HomeCTA />
     </>
