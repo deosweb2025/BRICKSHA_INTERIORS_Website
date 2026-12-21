@@ -32,6 +32,68 @@ import galleryVideoSix from "../assets/videos/videos1 (6).mp4";
 import galleryVideoSeven from "../assets/videos/videos1 (7).mp4";
 import galleryVideoNine from "../assets/videos/videos1 (9).mp4";
 
+const clientPhotoModules = import.meta.glob("../assets/images/pic1 (*).jpeg", {
+  eager: true,
+  import: "default",
+});
+
+const extraClientPhotos = Object.entries(clientPhotoModules)
+  .map(([path, url]) => {
+    const match = path.match(/pic1 \((\d+)\)\.jpeg$/);
+    const num = match ? Number(match[1]) : 0;
+    return { num, url };
+  })
+  .filter((item) => item.num >= 13 && item.num <= 93 && item.num !== 15 && item.num !== 20)
+  .sort((a, b) => a.num - b.num);
+
+const getClientPhoto = (num) =>
+  extraClientPhotos.find((item) => item.num === num)?.url;
+
+const fallbackTitles = [
+  "Bespoke Residential Interior",
+  "Warm Timber & Stone Detail",
+  "Contemporary Living Sanctuary",
+  "Handcrafted Millwork & Joinery",
+  "Tailored Interior Architecture",
+  "Natural Material Living",
+  "Refined Spatial Composition",
+  "Custom Woodwork & Lighting",
+  "Kolkata Residence Detail",
+  "Curated Interior Craft",
+];
+
+const extraGalleryItems = extraClientPhotos.map(({ num, url }) => {
+  const highlights = {
+    13: { title: "Peacock Motif Master Suite", category: "Interiors", location: "Bespoke Bedroom" },
+    17: { title: "Brass Inlay Wardrobe & Suite", category: "Modular Kitchens", location: "Custom Millwork" },
+    19: { title: "Open Living & Breakfast Counter", category: "Interiors", location: "Kolkata Residence" },
+    22: { title: "Bricksha Design Studio Team", category: "Interiors", location: "Kolkata Studio" },
+    34: { title: "Brass & Textile Lounge", category: "Interiors", location: "Custom Lounge" },
+    35: { title: "Botanical Mural Master Suite", category: "Interiors", location: "Kolkata Residence" },
+    48: { title: "Contemporary Office Partition", category: "Interiors", location: "Commercial Studio" },
+    59: { title: "Timber & Stone Skylight", category: "Interiors", location: "Architectural Detail" },
+    61: { title: "Wooden Deck & Palm Terrace", category: "Terrace Gardens", location: "Outdoor Terrace" },
+    63: { title: "Carved Jali & Terracotta Lounge", category: "Interiors", location: "Kolkata Residence" },
+    73: { title: "Pergola Courtyard & Greenery", category: "Landscaping", location: "Outdoor Lounge" },
+    74: { title: "Jali Partition Living Room", category: "Interiors", location: "Kolkata Residence" },
+    85: { title: "Fluted Teak & Brass Suite", category: "Interiors", location: "Master Bedroom" },
+    92: { title: "Carved Marble Pooja Mandir", category: "Interiors", location: "Sacred Interior" },
+  };
+  const meta = highlights[num] || {
+    title: fallbackTitles[num % fallbackTitles.length],
+    category: "Interiors",
+    location: "Kolkata Project",
+  };
+  return {
+    id: `gal-client-${num}`,
+    title: meta.title,
+    category: meta.category,
+    location: meta.location,
+    image: url,
+    aspect: "portrait",
+  };
+});
+
 
 export const siteData = {
   company: {
@@ -144,9 +206,9 @@ export const siteData = {
           text: "From spatial planning and 3D visualization to site supervision and final styling.",
         },
       ],
-      image: aboutLuxury,
+      image: getClientPhoto(73),
       imageAlt:
-        "Luxury Indian living space with teak louvers, cane seating, terracotta planter, and sunlit tropical courtyard",
+        "Timber pergola courtyard with climbing greenery, cane lounge seating, and glass-framed interior living space",
     },
 
     galleryPreview: [
@@ -170,21 +232,21 @@ export const siteData = {
       },
       {
         id: "gp-4",
-        title: "Terracotta Courtyard Living",
-        category: "Sustainable Design",
-        image: galleryFive,
+        title: "Jali Partition Living Room",
+        category: "Interiors",
+        image: getClientPhoto(74) || galleryFive,
       },
       {
         id: "gp-5",
-        title: "Earthen Walls & Crafted Details",
+        title: "Fluted Teak & Brass Suite",
         category: "Interiors",
-        image: gallerySix,
+        image: getClientPhoto(85) || gallerySix,
       },
       {
         id: "gp-6",
-        title: "Handcrafted Sculptural Art",
-        category: "Artisan Craft",
-        image: galleryEleven,
+        title: "Carved Marble Pooja Mandir",
+        category: "Interiors",
+        image: getClientPhoto(92) || galleryEleven,
       },
     ],
 
@@ -193,7 +255,7 @@ export const siteData = {
       heading: "Begin Your Space Transformation in Kolkata",
       description:
         "Visit our studio at Nishikanan, Teghoria near Lokenath Mandir, or reach out by phone or WhatsApp to schedule a personal design consultation.",
-      image: headerServices,
+      image: getClientPhoto(13),
     },
   },
 
@@ -203,16 +265,16 @@ export const siteData = {
       title: "Designing Soulful Spaces That Breathe",
       subtitle:
         "Founded on the belief that well-crafted interiors and living landscapes elevate daily life, Bricksha brings architectural clarity and warmth to every project in Kolkata.",
-      image: serviceLandscape,
-      imageAlt: "Terracotta courtyard sanctuary with stone fountain and tropical palms",
+      image: getClientPhoto(37),
+      imageAlt: "Sunlit residential suite featuring botanical wall mural, veined marble wardrobe, and warm timber-toned drapery",
     },
     services: {
       eyebrow: "Our Disciplines",
       title: "Comprehensive Interior & Landscape Solutions",
       subtitle:
         "Tailored spatial design, turnkey execution, and botanical landscaping crafted around your lifestyle, architecture, and budget.",
-      image: headerServices,
-      imageAlt: "Luxury dark-toned master bedroom suite with architectural lighting",
+      image: getClientPhoto(35),
+      imageAlt: "Sunlit luxury bedroom suite with botanical wall mural, linen drapery, and marble nightstands",
     },
     gallery: {
       eyebrow: "Visual Archive",
@@ -315,7 +377,7 @@ export const siteData = {
       },
     ],
     images: {
-      primary: serviceInterior,
+      primary: getClientPhoto(63),
       secondary: aboutLuxury,
     },
   },
@@ -332,7 +394,7 @@ export const siteData = {
         "Complete interior architecture and styling for apartments, villas, offices, and boutique retail spaces across Kolkata.",
       description:
         "We craft interiors that feel effortless yet deeply intentional. From space planning and false ceiling lighting design to custom furniture, wall paneling, and curated finishes, our residential and commercial interiors balance aesthetic poise with everyday durability.",
-      image: serviceInterior,
+      image: getClientPhoto(19) || serviceInterior,
       deliverables: [
         "Concept development & spatial layout planning",
         "3D visualization & material moodboards",
@@ -357,7 +419,7 @@ export const siteData = {
         "Thoughtfully engineered outdoor gardens, villa lawns, courtyard sanctuaries, and hardscape-softscape compositions.",
       description:
         "Our landscaping practice blends natural stone hardscaping, drainage-smart grading, tropical and native planting palettes, and ambient garden lighting to create outdoor spaces suited to West Bengal's climate.",
-      image: hero2,
+      image: getClientPhoto(73) || hero2,
       deliverables: [
         "Hardscape & softscape master planning",
         "Natural stone pathways, decks & seating alcoves",
@@ -382,7 +444,7 @@ export const siteData = {
         "Precision-crafted modular kitchens, walk-in closets, and custom storage cabinetry built with moisture-resistant materials.",
       description:
         "Designed around Indian culinary workflows and modern aesthetics, our modular kitchens pair durable carcasses, soft-close hardware, stone countertops, and thoughtful task lighting with seamless visual lines.",
-      image: hero3,
+      image: getClientPhoto(17) || hero3,
       deliverables: [
         "L-shaped, U-shaped, island & parallel kitchen layouts",
         "Moisture-resistant cabinetry & premium hardware",
@@ -432,7 +494,7 @@ export const siteData = {
         "Architectural bathroom renovations featuring fluted vanity joinery, concealed lighting, and refined stone surfaces.",
       description:
         "We elevate everyday routines by designing calm, clutter-free bathrooms with anti-skid stone finishes, architectural glass partitions, backlit niches, and durable fixtures.",
-      image: serviceModular,
+      image: getClientPhoto(13) || serviceModular,
       deliverables: [
         "Wet & dry zone spatial planning",
         "Frameless glass & metal-framed enclosures",
@@ -538,6 +600,7 @@ export const siteData = {
       image: galleryTwelve,
       aspect: "portrait",
     },
+    ...extraGalleryItems,
     {
       id: "gal-1",
       title: "Double-Height Living Sanctuary",
@@ -575,7 +638,7 @@ export const siteData = {
       title: "Monochrome Master Suite",
       category: "Interiors",
       location: "Bedroom Architecture",
-      image: headerServices,
+      image: getClientPhoto(91),
       aspect: "landscape",
     },
     {

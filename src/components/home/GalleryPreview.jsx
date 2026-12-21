@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import Container from "../common/Container";
 import SectionHeading from "../common/SectionHeading";
 import Button from "../common/Button";
+import Tilt3DCard from "../common/Tilt3DCard";
 import { siteData } from "../../data/siteData";
 import { useGsap } from "../../hooks/useGsap";
 import { gsap } from "../../animations/gsapConfig";
@@ -105,9 +106,11 @@ const GalleryPreview = () => {
 
         {/* Gallery preview */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-          {items.map((item) =>
-            renderTile(item, "aspect-[16/10] lg:aspect-[4/5]", "")
-          )}
+          {items.map((item) => (
+            <Tilt3DCard key={item.id} maxTilt={4}>
+              {renderTile(item, "aspect-[16/10] lg:aspect-[4/5]", "")}
+            </Tilt3DCard>
+          ))}
         </div>
       </Container>
     </section>

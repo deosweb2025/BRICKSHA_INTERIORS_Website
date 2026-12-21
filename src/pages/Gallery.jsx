@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X, Expand, Play } from "lucide-react";
 import Container from "../components/common/Container";
 import Breadcrumbs from "../components/common/Breadcrumbs";
+import Tilt3DCard from "../components/common/Tilt3DCard";
 import SEO from "../components/common/SEO";
 import { siteData } from "../data/siteData";
 
@@ -10,6 +11,7 @@ const Gallery = () => {
   const header = siteData.pageHeaders.gallery;
   const [selectedMediaType, setSelectedMediaType] = useState("Images");
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [visibleCount, setVisibleCount] = useState(18);
   const [lightboxItem, setLightboxItem] = useState(null);
   const [selectedVideo, setSelectedVideo] = useState(null);
 
@@ -20,6 +22,9 @@ const Gallery = () => {
     selectedCategory === "All"
       ? siteData.gallery
       : siteData.gallery.filter((item) => item.category === selectedCategory);
+
+  const visibleImages = filtered.slice(0, visibleCount);
+  const hasMoreImages = visibleCount < filtered.length;
 
   return (
     <>
@@ -103,7 +108,10 @@ const Gallery = () => {
                     <button
                       key={cat}
                       type="button"
-                      onClick={() => setSelectedCategory(cat)}
+                      onClick={() => {
+                        setSelectedCategory(cat);
+                        setVisibleCount(18);
+                      }}
                       className={`relative px-4 py-2 text-[11px] sm:text-xs uppercase tracking-[0.16em] font-semibold border transition-colors cursor-pointer ${
                         active
                           ? "text-[#F7F4EF] border-[#16261E]"
@@ -131,44 +139,71 @@ const Gallery = () => {
       <section className="py-16 sm:py-24 bg-[#F7F4EF]">
         <Container>
           {selectedMediaType === "Images" ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filtered.map((item) => (
-                <motion.div
-                  layout
-                  key={item.id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.4 }}
-                  onClick={() => setLightboxItem(item)}
-                  className="group relative flex flex-col overflow-hidden bg-[#EFEAE1] border border-[#DFD8CC] cursor-pointer"
-                >
-                  <div className="relative aspect-[4/5] overflow-hidden bg-[#EFEAE1]">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      loading="lazy"
-                      className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.02]"
-                    />
-                    <div className="absolute inset-0 bg-[#16261E]/0 group-hover:bg-[#16261E]/35 transition-colors duration-300 flex items-center justify-center">
-                      <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-11 h-11 rounded-full bg-[#F7F4EF] text-[#16261E] flex items-center justify-center shadow-lg">
-                        <Expand className="w-4 h-4" />
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {visibleImages.map((item) => (
+                  <Tilt3DCard key={item.id} maxTilt={4}>
+                    <motion.div
+                      layout
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.4 }}
+                      onClick={() => setLightboxItem(item)}
+                      className="group relative flex flex-col overflow-hidden bg-[#EFEAE1] border border-[#DFD8CC] cursor-pointer h-full"
+                    >
+                    <div className="relative aspect-[4/5] overflow-hidden bg-[#EFEAE1]">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        loading="lazy"
+                        className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.02]"
+                      />
+                      <div className="absolute inset-0 bg-[#16261E]/0 group-hover:bg-[#16261E]/35 transition-colors duration-300 flex items-center justify-center">
+                        <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-11 h-11 rounded-full bg-[#F7F4EF] text-[#16261E] flex items-center justify-center shadow-lg">
+                          <Expand className="w-4 h-4" />
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-4 min-h-[92px] flex items-center justify-between gap-3">
+                      <div>
+                        <h2 className="font-serif text-xl text-[#16261E]">
+                          {item.title}
+                        </h2>
+                        <p className="text-xs text-[#615D56] mt-0.5">{item.location}</p>
+                      </div>
+                      <span className="text-[10px] uppercase tracking-[0.18em] text-[#A65D3B] font-semibold shrink-0">
+                        {item.category}
                       </span>
                     </div>
+                    </motion.div>
+                  </Tilt3DCard>
+                ))}
+              </div>
+
+              {hasMoreImages && (
+                <div className="mt-12 flex flex-col items-center gap-3">
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#615D56]">
+                    Showing {visibleImages.length} of {filtered.length} Photographs
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount((prev) => prev + 18)}
+                      className="bg-[#16261E] hover:bg-[#A65D3B] text-[#F7F4EF] px-7 py-3.5 text-xs uppercase tracking-[0.18em] font-semibold transition-colors cursor-pointer"
+                    >
+                      Load More Photos
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount(filtered.length)}
+                      className="border border-[#16261E]/30 hover:border-[#16261E] text-[#16261E] px-6 py-3.5 text-xs uppercase tracking-[0.18em] font-semibold transition-colors cursor-pointer"
+                    >
+                      View All ({filtered.length})
+                    </button>
                   </div>
-                  <div className="p-4 min-h-[92px] flex items-center justify-between gap-3">
-                    <div>
-                      <h2 className="font-serif text-xl text-[#16261E]">
-                        {item.title}
-                      </h2>
-                      <p className="text-xs text-[#615D56] mt-0.5">{item.location}</p>
-                    </div>
-                    <span className="text-[10px] uppercase tracking-[0.18em] text-[#A65D3B] font-semibold shrink-0">
-                      {item.category}
-                    </span>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+                </div>
+              )}
+            </>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {siteData.galleryVideos.map((video) => (

@@ -5,6 +5,7 @@ import { ArrowUpRight, Check, Phone, MessageCircle } from "lucide-react";
 import Container from "../components/common/Container";
 import Breadcrumbs from "../components/common/Breadcrumbs";
 import Button from "../components/common/Button";
+import Tilt3DCard from "../components/common/Tilt3DCard";
 import SEO from "../components/common/SEO";
 import { siteData } from "../data/siteData";
 import { useGsap } from "../hooks/useGsap";
@@ -117,10 +118,10 @@ const Services = () => {
               {filteredServices.map((service, idx) => {
                 const isReversed = idx % 2 === 1;
                 return (
-                  <article
-                    key={service.slug}
-                    className="service-showcase-card group relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-[#FFFFFF] border border-[#DFD8CC] hover:border-[#C5A059] p-5 sm:p-8 lg:p-10 shadow-[0_20px_50px_rgba(22,38,30,0.06)] hover:shadow-[0_24px_60px_rgba(22,38,30,0.12)] transition-all duration-500"
-                  >
+                  <Tilt3DCard key={service.slug} maxTilt={3}>
+                    <article
+                      className="service-showcase-card group relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-[#FFFFFF] border border-[#DFD8CC] hover:border-[#C5A059] p-5 sm:p-8 lg:p-10 shadow-[0_20px_50px_rgba(22,38,30,0.06)] hover:shadow-[0_24px_60px_rgba(22,38,30,0.12)] transition-all duration-500"
+                    >
                     {/* Animated Brass Top Accent Line */}
                     <span className="absolute top-0 left-0 h-[2.5px] w-0 bg-[#C5A059] group-hover:w-full transition-all duration-500" />
 
@@ -193,6 +194,7 @@ const Services = () => {
                       </div>
                     </div>
                   </article>
+                  </Tilt3DCard>
                 );
               })}
             </motion.div>

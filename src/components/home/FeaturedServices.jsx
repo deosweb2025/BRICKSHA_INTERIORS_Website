@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import Container from "../common/Container";
 import SectionHeading from "../common/SectionHeading";
 import Button from "../common/Button";
+import Tilt3DCard from "../common/Tilt3DCard";
 import { siteData } from "../../data/siteData";
 import { useGsap } from "../../hooks/useGsap";
 import { gsap } from "../../animations/gsapConfig";
@@ -56,11 +57,11 @@ const FeaturedServices = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {featured.map((service) => (
-            <Link
-              key={service.slug}
-              to={`/services/${service.slug}`}
-              className="service-tile group relative bg-[#FFFFFF] border border-[#DFD8CC] hover:border-[#C5A059] transition-all duration-500 overflow-hidden flex flex-col shadow-[0_18px_45px_rgba(22,38,30,0.08)] hover:shadow-[0_24px_60px_rgba(22,38,30,0.14)]"
-            >
+            <Tilt3DCard key={service.slug} maxTilt={4}>
+              <Link
+                to={`/services/${service.slug}`}
+                className="service-tile group relative h-full bg-[#FFFFFF] border border-[#DFD8CC] hover:border-[#C5A059] transition-all duration-500 overflow-hidden flex flex-col shadow-[0_18px_45px_rgba(22,38,30,0.08)] hover:shadow-[0_24px_60px_rgba(22,38,30,0.14)]"
+              >
               <div className="relative aspect-[16/10] overflow-hidden bg-[#DFD8CC]">
                 <img
                   src={service.image}
@@ -93,7 +94,8 @@ const FeaturedServices = () => {
                   View Service Details
                 </span>
               </div>
-            </Link>
+              </Link>
+            </Tilt3DCard>
           ))}
         </div>
       </Container>
