@@ -53,7 +53,7 @@ const GalleryPreview = () => {
     <Link
       key={item.id}
       to="/gallery"
-      className={`gallery-card group relative overflow-hidden bg-[#16261E] border border-[#DFD8CC] hover:border-[#C5A059] transition-colors duration-500 shadow-[0_16px_40px_rgba(22,38,30,0.08)] ${spanClass} ${aspectClass}`}
+      className={`gallery-card group relative block w-full overflow-hidden bg-[#16261E] border border-[#DFD8CC] hover:border-[#C5A059] transition-colors duration-500 shadow-[0_16px_40px_rgba(22,38,30,0.08)] ${spanClass} ${aspectClass}`}
     >
       <img
         src={item.image}
@@ -63,7 +63,7 @@ const GalleryPreview = () => {
       />
 
       {/* Editorial Scrim */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#16261E]/85 via-[#16261E]/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity duration-300" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#16261E]/95 via-[#16261E]/60 to-transparent opacity-95 group-hover:opacity-100 transition-opacity duration-300" />
 
       {/* Top Category Tag */}
       <div className="absolute top-4 left-4 bg-[#16261E]/85 backdrop-blur-sm text-[#C5A059] px-3 py-1 text-[10px] uppercase tracking-[0.22em] font-semibold border border-[#C5A059]/35">
@@ -73,7 +73,7 @@ const GalleryPreview = () => {
       {/* Bottom Editorial Caption */}
       <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-4">
         <div>
-          <h3 className="font-serif text-2xl sm:text-[26px] font-medium text-[#FFFFFF] leading-snug group-hover:text-[#E0BA6B] transition-colors">
+          <h3 className="font-serif text-2xl sm:text-[26px] font-medium text-[#FFFFFF] leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] group-hover:text-[#E0BA6B] transition-colors">
             {item.title}
           </h3>
         </div>
