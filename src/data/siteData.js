@@ -444,7 +444,7 @@ export const siteData = {
         "Precision-crafted modular kitchens, walk-in closets, and custom storage cabinetry built with moisture-resistant materials.",
       description:
         "Designed around Indian culinary workflows and modern aesthetics, our modular kitchens pair durable carcasses, soft-close hardware, stone countertops, and thoughtful task lighting with seamless visual lines.",
-      image: getClientPhoto(17) || hero3,
+      image: hero3,
       deliverables: [
         "L-shaped, U-shaped, island & parallel kitchen layouts",
         "Moisture-resistant cabinetry & premium hardware",
