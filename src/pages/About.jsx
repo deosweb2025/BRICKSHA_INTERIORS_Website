@@ -330,6 +330,23 @@ const About = () => {
                     <h2 className="font-serif text-2xl sm:text-4xl text-[#16261E] font-semibold leading-tight mb-5">
                       {item.title}
                     </h2>
+                    {item.initiative && (
+                      <div className="mb-6 inline-flex items-center gap-4 bg-[#EFEAE1] border border-[#C5A059]/45 px-4 py-3 shadow-[0_8px_24px_rgba(22,38,30,0.06)]">
+                        <img
+                          src={item.initiative.logo}
+                          alt={item.initiative.name}
+                          className="w-12 h-12 sm:w-14 sm:h-14 object-contain mix-blend-multiply shrink-0"
+                        />
+                        <div>
+                          <p className="font-serif text-lg sm:text-xl font-semibold text-[#16261E] leading-tight">
+                            {item.initiative.name}
+                          </p>
+                          <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#A65D3B] font-semibold mt-0.5">
+                            {item.initiative.subtitle}
+                          </p>
+                        </div>
+                      </div>
+                    )}
                     <div className="space-y-4 text-sm sm:text-base text-[#615D56] leading-relaxed">
                       {item.paragraphs.map((paragraph) => (
                         <p key={paragraph}>{paragraph}</p>

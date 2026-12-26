@@ -1,4 +1,5 @@
 import hero1 from "../assets/generated/hero-1.jpg";
+import charuKalyanLogo from "../assets/images/charu kalyan logo.jpeg";
 import hero2 from "../assets/generated/hero-2.jpg";
 import hero3 from "../assets/generated/hero-3.jpg";
 import headerAbout from "../assets/generated/header-about.jpg";
@@ -37,13 +38,18 @@ const clientPhotoModules = import.meta.glob("../assets/images/pic1 (*).jpeg", {
   import: "default",
 });
 
+const galleryPhotoNumbers = [
+  13, 17, 19, 22, 24, 25, 26, 27, 34, 35, 37,
+  48, 59, 61, 63, 73, 74, 85, 91, 92, 106, 107,
+];
+
 const extraClientPhotos = Object.entries(clientPhotoModules)
   .map(([path, url]) => {
     const match = path.match(/pic1 \((\d+)\)\.jpeg$/);
     const num = match ? Number(match[1]) : 0;
     return { num, url };
   })
-  .filter((item) => item.num >= 13 && item.num <= 93 && item.num !== 15 && item.num !== 20)
+  .filter((item) => item.num >= 13 && item.num <= 111 && item.num !== 15 && item.num !== 20)
   .sort((a, b) => a.num - b.num);
 
 const getClientPhoto = (num) =>
@@ -62,12 +68,16 @@ const fallbackTitles = [
   "Curated Interior Craft",
 ];
 
-const extraGalleryItems = extraClientPhotos.map(({ num, url }) => {
+const extraGalleryItems = galleryPhotoNumbers
+  .map((num) => ({ num, url: getClientPhoto(num) }))
+  .filter((item) => Boolean(item.url))
+  .map(({ num, url }) => {
   const highlights = {
     13: { title: "Peacock Motif Master Suite", category: "Interiors", location: "Bespoke Bedroom" },
     17: { title: "Brass Inlay Wardrobe & Suite", category: "Modular Kitchens", location: "Custom Millwork" },
     19: { title: "Open Living & Breakfast Counter", category: "Interiors", location: "Kolkata Residence" },
-    22: { title: "Bricksha Design Studio Team", category: "Interiors", location: "Kolkata Studio" },
+    22: { title: "On Job Training Programme", category: "Interiors", location: "Under Mentorship for NIF Global Students" },
+    27: { title: "Happy Handover", category: "Interiors", location: "Client Project Handover" },
     34: { title: "Brass & Textile Lounge", category: "Interiors", location: "Custom Lounge" },
     35: { title: "Botanical Mural Master Suite", category: "Interiors", location: "Kolkata Residence" },
     48: { title: "Contemporary Office Partition", category: "Interiors", location: "Commercial Studio" },
@@ -143,6 +153,11 @@ export const siteData = {
       {
         number: "01",
         title: "Artisan Integration & Community-Centred Design",
+        initiative: {
+          name: "Charu Kalyan",
+          subtitle: "An Initiative of Bricksha Interiors",
+          logo: charuKalyanLogo,
+        },
         text: "At BRICKSHA, traditional Bengal craftsmanship becomes part of contemporary interiors. Kantha, appliqué, handloom textiles, weaving and indigenous crafts create meaningful spaces while supporting artisan communities.",
         image: artisanCraftImage,
         imageAlt: "Artisan weaving traditional handcrafted material",
@@ -257,6 +272,33 @@ export const siteData = {
         "Visit our studio at Nishikanan, Teghoria near Lokenath Mandir, or reach out by phone or WhatsApp to schedule a personal design consultation.",
       image: getClientPhoto(13),
     },
+
+    charuKalyan: {
+      name: "Charu Kalyan",
+      eyebrow: "An Initiative of Bricksha Interiors",
+      logo: charuKalyanLogo,
+      heading: "Artisan Craftsmanship in Contemporary Living",
+      description:
+        "Through Charu Kalyan, Bricksha Interiors brings Bengal's indigenous craft heritage — Kantha stitch, handloom textiles, bamboo craft, and community-led weaving — directly into modern architectural spaces.",
+      quote: "Bringing local craftsmanship into global design language.",
+      images: [
+        {
+          src: getClientPhoto(106),
+          alt: "Charu Kalyan bamboo weaving and artisan craft pavilion",
+          caption: "Artisan Weaving & Craft",
+        },
+        {
+          src: getClientPhoto(107),
+          alt: "Charu Kalyan handloom block-printed drapery and charkha",
+          caption: "Handloom Drapery",
+        },
+        {
+          src: getClientPhoto(108),
+          alt: "Charu Kalyan herringbone woven textile collection",
+          caption: "Woven Textiles",
+        },
+      ],
+    },
   },
 
   pageHeaders: {
@@ -332,6 +374,11 @@ export const siteData = {
       {
         number: "01",
         title: "Artisan Integration & Community-Centred Design",
+        initiative: {
+          name: "Charu Kalyan",
+          subtitle: "An Initiative of Bricksha Interiors",
+          logo: charuKalyanLogo,
+        },
         paragraphs: [
           "At BRICKSHA, design goes beyond aesthetics. We believe in bringing traditional craftsmanship, indigenous art forms and local artisan communities into contemporary interior and architectural spaces.",
           "Through the integration of Bengal's rich craft heritage, we incorporate Kantha stitch, appliqué work, handloom textiles, Gambhira masks, traditional weaving, handcrafted elements and indigenous art forms into modern design applications.",
@@ -601,86 +648,6 @@ export const siteData = {
       aspect: "portrait",
     },
     ...extraGalleryItems,
-    {
-      id: "gal-1",
-      title: "Double-Height Living Sanctuary",
-      category: "Interiors",
-      location: "Residential Concept",
-      image: hero1,
-      aspect: "landscape",
-    },
-    {
-      id: "gal-2",
-      title: "Estate Lawn & Stone Terrace",
-      category: "Landscaping",
-      location: "Outdoor Architecture",
-      image: hero2,
-      aspect: "landscape",
-    },
-    {
-      id: "gal-3",
-      title: "Marble Island Culinary Studio",
-      category: "Modular Kitchens",
-      location: "Kitchen Design",
-      image: hero3,
-      aspect: "landscape",
-    },
-    {
-      id: "gal-4",
-      title: "Terracotta Courtyard & Fountain",
-      category: "Landscaping",
-      location: "Courtyard Design",
-      image: serviceLandscape,
-      aspect: "portrait",
-    },
-    {
-      id: "gal-5",
-      title: "Monochrome Master Suite",
-      category: "Interiors",
-      location: "Bedroom Architecture",
-      image: getClientPhoto(91),
-      aspect: "landscape",
-    },
-    {
-      id: "gal-6",
-      title: "Slatted Feature Wall Lounge",
-      category: "Interiors",
-      location: "Living Space",
-      image: serviceInterior,
-      aspect: "portrait",
-    },
-    {
-      id: "gal-7",
-      title: "Terracotta-Lit Glass Bath",
-      category: "Interiors",
-      location: "Wellness & Bath",
-      image: serviceModular,
-      aspect: "portrait",
-    },
-    {
-      id: "gal-8",
-      title: "Sunlit Botanical Terrace",
-      category: "Terrace Gardens",
-      location: "Urban Greenery",
-      image: serviceTerrace,
-      aspect: "portrait",
-    },
-    {
-      id: "gal-9",
-      title: "Teak Louver & Courtyard Threshold",
-      category: "Interiors",
-      location: "Living & Courtyard",
-      image: aboutLuxury,
-      aspect: "portrait",
-    },
-    {
-      id: "gal-10",
-      title: "Golden Hour Terrace & Lounge",
-      category: "Terrace Gardens",
-      location: "Rooftop Pergola",
-      image: headerGallery,
-      aspect: "landscape",
-    },
   ],
 
   galleryVideos: [

@@ -156,6 +156,7 @@ const Gallery = () => {
                         src={item.image}
                         alt={item.title}
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.02]"
                       />
                       <div className="absolute inset-0 bg-[#16261E]/0 group-hover:bg-[#16261E]/35 transition-colors duration-300 flex items-center justify-center">
